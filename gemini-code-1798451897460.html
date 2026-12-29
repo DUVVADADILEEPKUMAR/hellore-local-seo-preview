@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HelloRe: Apple Service Center in Bangalore</title>
+  <script id="dynamicBreadcrumbSchema" type="application/ld+json"></script>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f3f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand-grad: linear-gradient(120deg, #5b21b6 0%, #c026d3 55%, #fb7185 100%);
+      --cta: #f97316;
+      --cta-hover: #ea580c;
+      --accent: #6d28d9;
+      --accent-soft: #f3e8ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+    .logo span.re { color: var(--cta); }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a { color: inherit; text-decoration: none; cursor: pointer; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .preview-strip {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      padding: 8px 20px;
+    }
+    .preview-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .url-pill {
+      font-family: var(--font-mono);
+      background: rgba(255,255,255,0.08);
+      padding: 3px 10px;
+      border-radius: 6px;
+      color: #93c5fd;
+    }
+    .wc-pill {
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .breadcrumb a { color: var(--accent); font-weight: 600; text-decoration: none; cursor: pointer; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb .current { color: var(--text); font-weight: 700; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-banner {
+      background: var(--brand-grad);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-banner h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.18; }
+    .hero-banner p { margin: 0 0 18px; color: rgba(255,255,255,0.94); font-size: 0.98rem; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .trust-chip {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .quote-card h2 { margin: 0 0 4px; font-size: 1.1rem; }
+    .quote-card .sub { font-size: 0.82rem; color: var(--muted); margin: 0 0 14px; }
+    .form-row { display: grid; gap: 10px; }
+    .form-row input, .form-row select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: var(--surface);
+    }
+    .cta-btn {
+      width: 100%;
+      background: var(--cta);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cta-btn:hover { background: var(--cta-hover); }
+
+    .sec {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .sec h2 { margin: 0 0 8px; font-size: 1.35rem; }
+    .sec .lead { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+    .prose-stack p { margin: 0 0 12px; color: var(--muted); font-size: 0.94rem; }
+    .prose-stack p:last-child { margin-bottom: 0; }
+
+    .device-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+    }
+    .device-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: #fcfcfd;
+      transition: border-color 0.14s, background 0.14s, color 0.14s;
+    }
+    .device-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .device-link .ext { font-size: 0.76rem; color: var(--muted); }
+    .device-link:hover .ext { color: var(--accent); }
+
+    .zone-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .search {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      min-width: 240px;
+      font-size: 0.88rem;
+    }
+    .zone-block { margin-bottom: 22px; scroll-margin-top: 90px; }
+    .zone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .zone-head h3 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .loc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 9px;
+    }
+    .loc-card {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.12s, transform 0.12s;
+    }
+    .loc-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .loc-card .name { font-weight: 700; font-size: 0.9rem; }
+    .loc-card .slug { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+
+    .badge-zone {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #ddd6fe;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 8px;
+    }
+    .loc-btn {
+      appearance: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .loc-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .four-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .info-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .step-num {
+      display: inline-flex; width: 26px; height: 26px; border-radius: 50%;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem;
+      align-items: center; justify-content: center; margin-bottom: 8px;
+    }
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: center;
+      background: var(--brand-grad); color: #fff; border-radius: var(--radius);
+      padding: 24px; margin-bottom: 22px;
+    }
+    .stats-bar .num { font-size: 2rem; font-weight: 800; }
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; background: #fcfcfd; }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { margin: 8px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+    footer { background: #0f172a; color: #cbd5e1; padding: 36px 20px; margin-top: 40px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; }
+    footer h4 { color: #fff; margin: 0 0 10px; font-size: 0.95rem; }
+    footer a { color: #cbd5e1; text-decoration: none; display: block; margin-bottom: 6px; font-size: 0.86rem; cursor: pointer; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+    .disclaimer { max-width: 1200px; margin: 24px auto 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.78rem; color: #94a3b8; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="logo" onclick="showPillar()">Hello<span class="re">RE</span></div>
+      <nav class="nav-links">
+        <a onclick="showPillar()">Bengaluru Directory</a>
+        <a href="#iphone-sec">iPhone</a>
+        <a href="#macbook-sec">MacBook</a>
+        <a href="#ipad-sec">iPad</a>
+        <a href="#watch-sec">Watch</a>
+        <a href="#faq-sec">FAQs</a>
+      </nav>
+    </div>
+    <div class="preview-strip">
+      <div class="preview-strip-inner">
+        <span>Page Address: <span id="activeUrl" class="url-pill">https://hellore.in/apple-service-center-in-bangalore</span></span>
+        <span id="auditBadge" class="wc-pill">Bengaluru Overview</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav id="breadcrumbNav" class="breadcrumb" aria-label="Breadcrumb"></nav>
+
+    <section class="hero-grid">
+      <div class="hero-banner">
+        <div>
+          <h1 id="heroTitle">Apple Service Center in Bangalore</h1>
+          <p id="heroSub"></p>
+        </div>
+        <div id="trustRow" class="trust-row"></div>
+      </div>
+
+      <div class="quote-card">
+        <h2>How Can We Assist You Today?</h2>
+        <p class="sub">Check transparent doorstep pricing before booking.</p>
+        <form class="form-row" onsubmit="event.preventDefault(); alert('Quote request preview submitted.');">
+          <input type="text" placeholder="Your Name" required />
+          <input type="tel" placeholder="Mobile Number" required />
+          <select><option>Select Device (iPhone, MacBook, iPad, Watch)</option><option>iPhone</option><option>MacBook</option><option>iPad</option><option>Apple Watch</option></select>
+          <select><option>Select Issue (Screen, Battery, Charging Port)</option><option>Screen Replacement</option><option>Battery Replacement</option><option>Charging Port Repair</option><option>Logic Board / Liquid Damage</option></select>
+          <button class="cta-btn" type="submit">Check Price for Free Now!</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="pillarSection" class="sec">
+      <h2>Neighborhoods We Serve Across Bengaluru</h2>
+      <div id="pillarEditorial" class="prose-stack" style="margin-bottom:14px;"></div>
+      <div class="zone-controls">
+        <div id="pillarPills" class="pills"></div>
+        <input id="pillarSearch" class="search" type="search" placeholder="Search locality..." oninput="renderPillarZones()" />
+      </div>
+      <div id="pillarZones"></div>
+    </section>
+
+    <section id="clusterSection" class="sec hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <span id="clusterZoneTag" class="badge-zone"></span>
+        <button class="pill" style="cursor:pointer;" onclick="showPillar()">Back to Bangalore Service Center</button>
+      </div>
+      <h2 id="clusterHeading"></h2>
+      <div id="clusterBody" class="prose-stack"></div>
+    </section>
+
+    <section id="iphone-sec" class="sec">
+      <h2 id="iphoneTitle"></h2>
+      <div id="iphoneCopy" class="prose-stack" style="margin-bottom:14px;"></div>
+      <div id="iphoneGrid" class="device-grid"></div>
+    </section>
+
+    <section id="macbook-sec" class="sec">
+      <h2 id="macbookTitle"></h2>
+      <div id="macbookCopy" class="prose-stack" style="margin-bottom:14px;"></div>
+      <div id="macbookGrid" class="device-grid"></div>
+    </section>
+
+    <section id="ipad-sec" class="sec">
+      <h2 id="ipadTitle"></h2>
+      <div id="ipadCopy" class="prose-stack" style="margin-bottom:14px;"></div>
+      <div id="ipadGrid" class="device-grid"></div>
+    </section>
+
+    <section id="watch-sec" class="sec">
+      <h2 id="watchTitle"></h2>
+      <div id="watchCopy" class="prose-stack" style="margin-bottom:14px;"></div>
+      <div id="watchGrid" class="device-grid"></div>
+    </section>
+
+    <section class="sec">
+      <h2 id="whyHeading">Why Choose HelloRe</h2>
+      <div id="whyGrid" class="four-col" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="sec">
+      <h2 id="howHeading">How It Works</h2>
+      <div id="howGrid" class="steps" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="stats-bar">
+      <div><div class="num">4.7</div><div>Google Rating</div></div>
+      <div><div class="num">30K+</div><div>Happy Customers</div></div>
+      <div><div class="num">50K+</div><div>Devices Serviced</div></div>
+    </section>
+
+    <section id="clusterAllLocations" class="sec hidden">
+      <div class="zone-controls">
+        <div>
+          <h2 style="margin:0;">Other Apple Service Locations in Bangalore</h2>
+          <p id="remainingSubtitle" class="lead" style="margin:4px 0 0;"></p>
+        </div>
+        <input id="clusterSearch" class="search" type="search" placeholder="Filter remaining 77 locations..." oninput="renderRemainingLocations()" />
+      </div>
+      <div id="remainingZonesContainer"></div>
+    </section>
+
+    <section id="faq-sec" class="sec">
+      <h2 id="faqHeading">Frequently Asked Questions</h2>
+      <div id="faqList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>HelloRe (Formerly ERIP)</h4>
+        <p style="font-size:0.86rem; margin:0 0 10px;">No 358, 1st Floor, 22nd Cross, 25th Main, Sector 2, HSR Layout, Bengaluru - 560102</p>
+        <p style="font-size:0.86rem; margin:0;">+91 94038 90334<br />care@hellore.in</p>
+      </div>
+      <div>
+        <h4>Bengaluru Areas</h4>
+        <a onclick="jumpZone('south')">South Bangalore</a>
+        <a onclick="jumpZone('east')">East Bangalore</a>
+        <a onclick="jumpZone('north')">North Bangalore</a>
+        <a onclick="jumpZone('west')">West Bangalore</a>
+      </div>
+      <div>
+        <h4>Apple Services</h4>
+        <a href="https://hellore.in/iphone-screen-replacement" target="_blank" rel="noopener noreferrer">iPhone Screen Replacement</a>
+        <a href="https://hellore.in/macbook-battery-replacement" target="_blank" rel="noopener noreferrer">MacBook Battery Replacement</a>
+        <a href="https://hellore.in/ipad-screen-repairing-replacement-services-center-bangalore" target="_blank" rel="noopener noreferrer">iPad Screen Repair</a>
+        <a href="https://hellore.in/apple-watch-screen-repairing-replacement-services-center-bangalore" target="_blank" rel="noopener noreferrer">Apple Watch Screen Repair</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      HelloRe is an independent repair and service provider. All product names, logos, and brands are the registered trademarks of their respective owners and are not affiliated with or endorsed by Apple Inc.
+    </div>
+  </footer>
+
+  <script>
+    const BASE = "https://hellore.in";
+    const PILLAR_URL = `${BASE}/apple-service-center-in-bangalore`;
+
+    const ZONES = [
+      { id: "south", name: "South Bangalore", color: "#0284c7", slugs: ["hsr-layout","btm-layout","koramangala","jayanagar","jp-nagar","banashankari","bommanahalli","madiwala","basavanagudi","giri-nagar","kumaraswamy-layout","padmanabhanagar","anjanapura","arekere","gottigere","hulimavu","begur","kudlu","uttarahalli","electronic-city","bommasandra","attibele","jigani","anekal","chandapura"] },
+      { id: "east", name: "East Bangalore", color: "#7c3aed", slugs: ["indiranagar","domlur","hal","murphy-town","fraser-town","cox-town","ulsoor","richmond-town","vasanth-nagar","shivajinagar","whitefield","itpl","hoodi","kundalahalli","marathahalli","varthur","bellandur","sarjapur","sarjapur-road","harlur","mahadevapura","kr-puram","battarahalli","medahalli","tc-palya","kasturinagar"] },
+      { id: "north", name: "North Bangalore", color: "#d97706", slugs: ["hebbal","rt-nagar","yelahanka","jalahalli","vidyaranyapura","kalyan-nagar","kammanahalli","banaswadi","lingarajapuram","horamavu","ramamurthy-nagar","mathikere","yeshwantpur"] },
+      { id: "west", name: "West Bangalore", color: "#059669", slugs: ["rajajinagar","malleshwaram","vijay-nagar","rajarajeshwari-nagar","seshadripuram","sadashivnagar","kamakshipalya","mahalakshmi-layout","nagarbhavi","nandini-layout","peenya","kengeri","nelamangala","sp-road"] }
+    ];
+
+    const SPECIAL_NAMES = {
+      "hsr-layout": "HSR Layout", "btm-layout": "BTM Layout", "jp-nagar": "JP Nagar",
+      "kr-puram": "KR Puram", "rt-nagar": "RT Nagar", "itpl": "ITPL",
+      "sp-road": "SP Road", "hal": "HAL", "tc-palya": "TC Palya"
+    };
+
+    const IPHONE_ITEMS = [
+      ["Screen Replacement", `${BASE}/iphone-screen-replacement`],
+      ["Battery Replacement", `${BASE}/iphone-battery-replacement`],
+      ["Charging Port Repair", `${BASE}/iphone-charging-port-replacement`],
+      ["Back Glass Repair", `${BASE}/iphone-back-glass-replacement`],
+      ["Camera Replacement", `${BASE}/iphone-camera-replacement`],
+      ["Ear Speaker Repair", `${BASE}/iphone-ear-speaker-replacement`],
+      ["Loud Speaker Repair", `${BASE}/iphone-loud-speaker-replacement`],
+      ["Water / Liquid Damage", `${BASE}/iphone-water-or-liquid-damage`],
+      ["Not Turning On", `${BASE}/iphone-not-turning-on`],
+      ["Motherboard Issue", `${BASE}/iphone-motherboard-issue`],
+      ["Network Issue", `${BASE}/iphone-network-issue`],
+      ["Heating Issue", `${BASE}/iphone-heating-issue`]
+    ];
+
+    const MACBOOK_ITEMS = [
+      ["Screen Replacement", `${BASE}/macbook-screen-replacement`],
+      ["Battery Replacement", `${BASE}/macbook-battery-replacement`],
+      ["Charging Port Repair", `${BASE}/macbook-charging-port-replacement`],
+      ["Keyboard Replacement", `${BASE}/macbook-keyboard-replacement-service`],
+      ["Liquid Damage Repair", `${BASE}/macbook-liquid-damage-repair`],
+      ["Logic Board Repair", `${BASE}/macbook-logic-board-repair`],
+      ["Not Turning On", `${BASE}/macbook-not-turning-on`],
+      ["Screen Flexgate Repair", `${BASE}/macbook-screen-flexgate-repair`],
+      ["Speaker Replacement", `${BASE}/macbook-speaker-replacement`],
+      ["LCD Panel Replacement", `${BASE}/macbook-lcd-panel-replacement`],
+      ["macOS Issue", `${BASE}/macbook-macos-issue`],
+      ["TrackPad Replacement", `${BASE}/macbook-trackpad-replacement`]
+    ];
+
+    const IPAD_ITEMS = [
+      ["Screen Repair", `${BASE}/ipad-screen-repairing-replacement-services-center-bangalore`],
+      ["Battery Repair", `${BASE}/ipad-battery-repairing-replacement-services-center-bangalore`],
+      ["Charging Port Repair", `${BASE}/ipad-charging-port-replacement`],
+      ["Motherboard Issue", `${BASE}/ipad-motherboard-issue`],
+      ["Not Turning On", `${BASE}/ipad-not-turning-on`],
+      ["Screen Glass Repair", `${BASE}/ipad-screen-glass-replacement`]
+    ];
+
+    const WATCH_ITEMS = [
+      ["Screen Repair", `${BASE}/apple-watch-screen-repairing-replacement-services-center-bangalore`],
+      ["Battery Repair", `${BASE}/apple-watch-battery-repairing-replacement-services-center-bangalore`],
+      ["Screen Glass Repair", `${BASE}/apple-watch-screen-glass-replacement`],
+      ["Back Glass Repair", `${BASE}/apple-watch-back-glass-replacement`],
+      ["Not Turning On", `${BASE}/apple-watch-not-turning-on`]
+    ];
+
+    const HERO_TEMPLATES = [
+      (p, z) => `Doorstep Apple repairs in ${p} (${z}), from iPhone screen swaps and battery renewals to MacBook, iPad and Apple Watch care.`,
+      (p, z) => `Same-day Apple device servicing across ${p}, ${z}: display fixes, charging port repairs, swollen battery removal and diagnostics.`,
+      (p, z) => `Skip Bengaluru traffic in ${p}. Schedule pickup for MacBook screen care, iPhone battery replacements and iPad servicing.`,
+      (p, z) => `Neighborhood repair support in ${p} for cracked iPhone screens, USB-C or MagSafe faults, MacBook keyboards and insured doorstep return.`,
+      (p, z) => `Convenient ${p} technician visits tailored for busy households and offices in ${z}, backed by clear upfront pricing.`,
+      (p, z) => `Reliable hardware checks in ${p} for iPhones, MacBooks, iPads and Apple Watches, handled without long counter queues.`
+    ];
+
+    const INTRO_P1 = [
+      (p, z) => `Homeowners and working professionals in <strong>${p}</strong> (${z}) often book repairs after sudden display cracks, battery drain before end of day or loose charging cables.`,
+      (p, z) => `Around <strong>${p}</strong> in ${z}, daily commutes and hybrid work put heavy wear on laptops and phones, making quick fault isolation and doorstep pickup a practical alternative to mall visits.`,
+      (p, z) => `Residents across <strong>${p}</strong> rely on structured hardware checks for everything from accidental drops on tile floors to overheating during long video calls.`,
+      (p, z) => `Whether you work remotely or commute out of <strong>${p}</strong> (${z}), getting a cracked glass panel or unresponsive charging port assessed early prevents wider board damage.`,
+      (p, z) => `Families and students living in <strong>${p}</strong> frequently need dependable help when an iPad refuses to charge, a MacBook fan runs loud or an iPhone battery drops rapidly.`,
+      (p, z) => `In <strong>${p}</strong>, service bookings range from urgent morning screen replacements to quiet weekend diagnostics for aging laptops and wearables.`,
+      (p, z) => `Tech teams and independent creators based near <strong>${p}</strong> (${z}) prefer scheduled collection windows so repairs fit between meetings and deadlines.`
+    ];
+
+    const INTRO_P2 = [
+      (p) => `Every ${p} visit is paired with model-specific tools and written estimates, covering quick <a href="${BASE}/iphone-battery-replacement" target="_blank" rel="noopener noreferrer">iPhone battery replacements</a>, <a href="${BASE}/macbook-logic-board-repair" target="_blank" rel="noopener noreferrer">MacBook board diagnostics</a> and tested part swaps.`,
+      (p) => `Technicians assigned to ${p} confirm exact faults before fitting parts, whether it takes an on-site <a href="${BASE}/iphone-screen-replacement" target="_blank" rel="noopener noreferrer">iPhone screen swap</a> or bench-level <a href="${BASE}/macbook-liquid-damage-repair" target="_blank" rel="noopener noreferrer">MacBook liquid-spill cleaning</a>.`,
+      (p) => `For ${p} appointments, we separate minor connector wear from deeper power faults upfront so you can approve <a href="${BASE}/iphone-charging-port-replacement" target="_blank" rel="noopener noreferrer">charging port repairs</a> or <a href="${BASE}/macbook-battery-replacement" target="_blank" rel="noopener noreferrer">MacBook battery swaps</a> with confidence.`,
+      (p) => `All ${p} pickups include serial logging at handover and full post-repair testing across displays, audio, charging rails and thermals prior to return.`,
+      (p) => `Depending on damage severity in ${p}, routine fixes finish on the same visit while precision tasks like <a href="${BASE}/ipad-motherboard-issue" target="_blank" rel="noopener noreferrer">iPad board checks</a> are completed safely at our bench.`,
+      (p) => `Choosing doorstep collection in ${p} lets you stay focused on your schedule while we handle <a href="${BASE}/macbook-keyboard-replacement-service" target="_blank" rel="noopener noreferrer">MacBook keyboard servicing</a> or cracked iPhone back-glass restoration.`
+    ];
+
+    const IPHONE_PROSE = [
+      (p) => `Cracked glass, dim OLED panels and rapid battery drop are the top iPhone calls we resolve in ${p}, with clear checks on charging ports and speakers.`,
+      (p) => `From shattered rear glass to muffled earpieces and intermittent Lightning or USB-C charging, ${p} iPhone users get quick part swaps and camera verification.`,
+      (p) => `If your iPhone overheats, loses signal or shuts down unexpectedly in ${p}, we test battery health and power rails before quoting any component replacement.`,
+      (p) => `Doorstep iPhone care in ${p} handles liquid-spill triage, unresponsive touchscreens, camera focus issues and motherboard diagnostics with upfront pricing.`,
+      (p) => `Whether you dropped your phone on a morning walk or noticed swelling near the frame in ${p}, our technicians fit tested displays and batteries cleanly.`
+    ];
+
+    const MACBOOK_PROSE = [
+      (p) => `For MacBook Air and Pro owners in ${p}, we address flickering backlights, worn scissor or butterfly keys, swollen battery cells and dead USB-C ports.`,
+      (p) => `Laptops running hot or failing to boot across ${p} receive thermal servicing, Flexgate cable inspection, logic-board tracing and trackpad calibration.`,
+      (p) => `Working professionals in ${p} book MacBook repairs for cracked Retina panels, coffee spills on keyboards, speaker distortion and MagSafe charging faults.`,
+      (p) => `When a MacBook refuses to wake from sleep or drains too fast in ${p}, we isolate battery wear from PMIC and macOS software issues before repairing.`,
+      (p) => `From hinge alignment and LCD replacements to board-level short repairs, ${p} MacBooks are handled in anti-static setups and stress-tested before return.`
+    ];
+
+    const IPAD_PROSE = [
+      (p) => `Students and families in ${p} rely on our iPad service for shattered digitizer glass, weak battery backup and loose charging connectors.`,
+      (p) => `From unresponsive touch panels to power-rail faults on iPad Air, mini and Pro models, ${p} pickups include careful glass bonding and frame checks.`,
+      (p) => `When an iPad stops turning on or charges only at certain angles in ${p}, we diagnose the port, flex cable and motherboard before starting work.`,
+      (p) => `Creative studios and home learners across ${p} get clean display replacements and battery swaps without wiping stored notes or artwork.`
+    ];
+
+    const WATCH_PROSE = [
+      (p) => `Scratched crystals, cracked back glass and fading all-day battery life on Apple Watches in ${p} are serviced with precision micro-tooling.`,
+      (p) => `We inspect sensors, seals and power draw for Apple Watch users in ${p} whose wearables won't boot or show lifted front glass.`,
+      (p) => `Daily runners and commuters in ${p} book Apple Watch battery replacements and screen glass restoration to keep tracking accurate.`,
+      (p) => `From Digital Crown responsiveness to boot-loop triage, ${p} Apple Watch repairs focus on clean bonding and post-service testing.`
+    ];
+
+    const WHY_SETS = [
+      [
+        ["Clear Upfront Quotes", "Itemized pricing for screen swaps, batteries and board work before any repair starts."],
+        ["Home & Office Pickup", "Scheduled collection across apartments, villas and workspaces in your area."],
+        ["Warranty Coverage", "Protection terms matched to display assemblies, batteries and port repairs."],
+        ["Safe Bench Handling", "Anti-static tools protect Face ID, True Tone, Touch ID and sensors."]
+      ],
+      [
+        ["Focused Fault Checks", "Quick diagnostics separate worn charging ports from deeper power issues."],
+        ["Flexible Drop & Return", "Convenient pickup slots built around workdays and family schedules."],
+        ["Tested Before Handover", "Displays, cameras, microphones, speakers and thermals checked before delivery."],
+        ["Care-First Servicing", "Targeted repairs that keep your setup intact without unnecessary resets."]
+      ]
+    ];
+
+    const HOW_SETS = [
+      [
+        ["Share Device & Issue", "Select iPhone, MacBook, iPad or Apple Watch and describe the fault."],
+        ["Confirm Estimate & Slot", "Review pricing details and choose a convenient pickup window."],
+        ["Repair & Return", "Get your tested device back with warranty confirmation."]
+      ],
+      [
+        ["Note Symptoms", "Mention drops, liquid spills, charging trouble or battery drain."],
+        ["Technician Check", "Inspect screen, port or battery health before fitting parts."],
+        ["Handover & Guidance", "Receive your device along with simple everyday care tips."]
+      ]
+    ];
+
+    function hashSlug(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    }
+
+    const CLUSTERS = [];
+    ZONES.forEach(z => z.slugs.forEach((slug, idx) => {
+      const name = SPECIAL_NAMES[slug] || slug.split("-").map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
+      CLUSTERS.push({ slug, idx, name, zoneId: z.id, zoneName: z.name, zoneColor: z.color, url: `${BASE}/apple-repair-service-center-${slug}` });
+    }));
+
+    let activeCluster = null;
+
+    function updateHeadSchema(cluster) {
+      const list = [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${BASE}/` },
+        { "@type": "ListItem", position: 2, name: "Apple Service Center in Bangalore", item: PILLAR_URL }
+      ];
+      if (cluster) {
+        list.push({ "@type": "ListItem", position: 3, name: `${cluster.name} Apple Repair Service Center`, item: cluster.url });
+      }
+      document.getElementById("dynamicBreadcrumbSchema").textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: list
+      });
+    }
+
+    function renderBreadcrumb(cluster) {
+      const nav = document.getElementById("breadcrumbNav");
+      nav.innerHTML = !cluster
+        ? `<a onclick="showPillar()">Home</a><span>/</span><span class="current">Apple Service Center in Bangalore</span>`
+        : `<a onclick="showPillar()">Home</a><span>/</span><a onclick="showPillar()">Apple Service Center in Bangalore</a><span>/</span><span class="current">${cluster.name} Apple Repair Service Center</span>`;
+    }
+
+    function renderDeviceGrids() {
+      const toCards = (arr) => arr.map(([label, href]) =>
+        `<a class="device-link" href="${href}" target="_blank" rel="noopener noreferrer"><span>${label}</span><span class="ext">↗</span></a>`
+      ).join("");
+      document.getElementById("iphoneGrid").innerHTML = toCards(IPHONE_ITEMS);
+      document.getElementById("macbookGrid").innerHTML = toCards(MACBOOK_ITEMS);
+      document.getElementById("ipadGrid").innerHTML = toCards(IPAD_ITEMS);
+      document.getElementById("watchGrid").innerHTML = toCards(WATCH_ITEMS);
+    }
+
+    function renderWhyAndHow(seed) {
+      const why = WHY_SETS[seed % WHY_SETS.length];
+      const how = HOW_SETS[(seed >> 1) % HOW_SETS.length];
+      document.getElementById("whyGrid").innerHTML = why.map(([t, d]) => `<div class="info-card"><strong>${t}</strong><p style="margin:6px 0 0; color:var(--muted); font-size:0.9rem;">${d}</p></div>`).join("");
+      document.getElementById("howGrid").innerHTML = how.map(([t, d], i) => `<div class="info-card"><div class="step-num">${i + 1}</div><strong>${t}</strong><p style="margin:4px 0 0; color:var(--muted); font-size:0.9rem;">${d}</p></div>`).join("");
+    }
+
+    function renderFAQs(place, seed) {
+      const pools = [
+        [
+          [`Can ${place} iPhone screen replacements keep True Tone?`, `Yes, when original sensor calibration transfers cleanly during an OLED or LCD display repair for ${place}.`],
+          [`When should I book MacBook battery replacement in ${place}?`, `Consider replacing cells in ${place} once runtime drops sharply, charge cycles climb or the casing swells.`],
+          [`What causes intermittent charging port faults for ${place} users?`, `Pocket lint, bent pins or worn USB-C and MagSafe connectors; we inspect ports before quoting.`],
+          [`Do ${place} iPad and Apple Watch repairs take extra bench time?`, `Glass bonding and seal checks typically require controlled bench curing after pickup from ${place}.`]
+        ],
+        [
+          [`How are ${place} MacBook liquid-spill cases handled?`, `Power is isolated right away, followed by targeted inspection and component-level repair.`],
+          [`Should I choose back-glass or full housing work in ${place}?`, `It depends on frame alignment and camera ring impact; both options are explained for ${place} bookings.`],
+          [`Can I arrange pickup from a workplace near ${place}?`, `Yes, scheduled slots help ${place} teams avoid long breaks away from work.`],
+          [`Is there a fee if a ${place} device cannot be repaired?`, `Basic checks are complimentary; deeper board diagnostics are confirmed with you first.`]
+        ]
+      ];
+      const set = pools[seed % pools.length];
+      document.getElementById("faqList").innerHTML = set.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+    }
+
+    function updateAudit(label) {
+      const words = document.querySelector("main").innerText.trim().split(/\s+/).filter(Boolean).length;
+      document.getElementById("auditBadge").textContent = `${label} · ~${words} words`;
+    }
+
+    function renderPillarZones() {
+      const q = document.getElementById("pillarSearch").value.trim().toLowerCase();
+      document.getElementById("pillarPills").innerHTML = ZONES.map(z => `<a class="pill" href="#pz-${z.id}">${z.name} (${z.slugs.length})</a>`).join("");
+      document.getElementById("pillarZones").innerHTML = ZONES.map(z => {
+        const items = CLUSTERS.filter(c => c.zoneId === z.id && (!q || c.name.toLowerCase().includes(q) || c.slug.includes(q)));
+        if (!items.length) return "";
+        return `<div class="zone-block" id="pz-${z.id}">
+          <div class="zone-head"><h3><span class="dot" style="background:${z.color}"></span>${z.name}</h3><span style="font-size:0.82rem; color:var(--muted); font-weight:600;">${items.length} localities</span></div>
+          <div class="loc-grid">${items.map(c => `<button class="loc-card" onclick="openCluster('${c.slug}')"><div class="name">${c.name}</div><div class="slug">/apple-repair-service-center-${c.slug}</div></button>`).join("")}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderRemainingLocations() {
+      if (!activeCluster) return;
+      const q = document.getElementById("clusterSearch").value.trim().toLowerCase();
+      const ordered = [...ZONES.filter(z => z.id === activeCluster.zoneId), ...ZONES.filter(z => z.id !== activeCluster.zoneId)];
+      document.getElementById("remainingSubtitle").textContent = `All ${CLUSTERS.length - 1} other locations across South, East, North and West Bangalore (excluding ${activeCluster.name}).`;
+      document.getElementById("remainingZonesContainer").innerHTML = ordered.map(z => {
+        const isCurrent = z.id === activeCluster.zoneId;
+        const items = CLUSTERS.filter(c => c.zoneId === z.id && c.slug !== activeCluster.slug && (!q || c.name.toLowerCase().includes(q) || c.slug.includes(q)));
+        if (!items.length) return "";
+        return `<div class="zone-block">
+          <div class="zone-head"><h3><span class="dot" style="background:${z.color}"></span>${isCurrent ? `More in ${z.name}` : z.name} ${isCurrent ? `<span class="badge-zone">Nearby Area</span>` : ""}</h3><span style="font-size:0.82rem; color:var(--muted); font-weight:600;">${items.length} localities</span></div>
+          <div class="link-grid">${items.map(s => `<button class="loc-btn" onclick="openCluster('${s.slug}')"><span>${s.name}</span><span>→</span></button>`).join("")}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function showPillar() {
+      activeCluster = null;
+      document.getElementById("activeUrl").textContent = PILLAR_URL;
+      document.getElementById("heroTitle").textContent = "Apple Service Center in Bangalore";
+      document.getElementById("heroSub").textContent = "Doorstep diagnostics, transparent estimates and up to 12 months warranty across South, East, North and West Bengaluru.";
+      document.getElementById("trustRow").innerHTML = ["4.7+ Google Rating", "Doorstep Pickup & Drop", "Up to 12 Months Warranty", "Free basic Diagnostics"].map(t => `<span class="trust-chip">${t}</span>`).join("");
+
+      document.getElementById("pillarSection").classList.remove("hidden");
+      document.getElementById("clusterSection").classList.add("hidden");
+      document.getElementById("clusterAllLocations").classList.add("hidden");
+
+      document.getElementById("pillarEditorial").innerHTML = `
+        <p>HelloRe coordinates doorstep Apple repairs across Bengaluru, grouping neighborhoods into South, East, North and West zones so you can quickly find support near your home or office.</p>
+        <p>Select any repair option below for dedicated iPhone, MacBook, iPad or Apple Watch servicing, or open a locality to view local pickup details.</p>
+      `;
+
+      document.getElementById("iphoneTitle").textContent = "iPhone Repair in Bangalore: Displays, Batteries and Boards";
+      document.getElementById("iphoneCopy").innerHTML = `<p>From OLED screen replacements and battery swaps to charging port repairs, back-glass restoration and liquid-damage care, choose a service below.</p>`;
+
+      document.getElementById("macbookTitle").textContent = "MacBook Repair in Bangalore: Air and Pro Diagnostics";
+      document.getElementById("macbookCopy").innerHTML = `<p>Support for Retina and LCD panels, swollen batteries, USB-C or MagSafe ports, Flexgate cables, keyboards and logic-board faults.</p>`;
+
+      document.getElementById("ipadTitle").textContent = "iPad Repair in Bangalore: Glass, Power and Touch";
+      document.getElementById("ipadCopy").innerHTML = `<p>Doorstep and bench servicing for iPad screens, battery renewals, charging connectors, motherboard issues and front glass.</p>`;
+
+      document.getElementById("watchTitle").textContent = "Apple Watch Repair in Bangalore: Crystals and Cells";
+      document.getElementById("watchCopy").innerHTML = `<p>Front-crystal replacements, battery swaps, back-glass repairs and power checks for Apple Watch models.</p>`;
+
+      renderBreadcrumb(null);
+      renderWhyAndHow(0);
+      renderFAQs("Bangalore", 0);
+      updateHeadSchema(null);
+      updateAudit("Bengaluru Overview");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openCluster(slug) {
+      const c = CLUSTERS.find(x => x.slug === slug);
+      if (!c) return;
+      activeCluster = c;
+
+      const h = hashSlug(c.slug);
+      const hHero = h % HERO_TEMPLATES.length;
+      const hP1 = (h >> 2) % INTRO_P1.length;
+      const hP2 = (h >> 4) % INTRO_P2.length;
+      const hIp = (h >> 3) % IPHONE_PROSE.length;
+      const hMc = (h >> 5) % MACBOOK_PROSE.length;
+      const hPd = (h >> 6) % IPAD_PROSE.length;
+      const hWt = (h >> 7) % WATCH_PROSE.length;
+
+      document.getElementById("activeUrl").textContent = c.url;
+      document.getElementById("heroTitle").textContent = `${c.name} Apple Repair Service Center`;
+      document.getElementById("heroSub").textContent = HERO_TEMPLATES[hHero](c.name, c.zoneName);
+      document.getElementById("trustRow").innerHTML = [
+        `${c.name} Pickup`,
+        h % 2 === 0 ? "Screen & Battery Care" : "MacBook & Port Support",
+        "Free basic Diagnostics",
+        "Up to 12 Months Warranty"
+      ].map(t => `<span class="trust-chip">${t}</span>`).join("");
+
+      document.getElementById("pillarSection").classList.add("hidden");
+      document.getElementById("clusterSection").classList.remove("hidden");
+      document.getElementById("clusterAllLocations").classList.remove("hidden");
+
+      document.getElementById("clusterZoneTag").textContent = c.zoneName;
+      document.getElementById("clusterHeading").textContent = `Doorstep Apple Care in ${c.name}`;
+      document.getElementById("clusterBody").innerHTML = `
+        <p>${INTRO_P1[hP1](c.name, c.zoneName)}</p>
+        <p>${INTRO_P2[hP2](c.name)}</p>
+      `;
+
+      document.getElementById("iphoneTitle").textContent = `${c.name} iPhone Repair Services`;
+      document.getElementById("iphoneCopy").innerHTML = `<p>${IPHONE_PROSE[hIp](c.name)}</p>`;
+
+      document.getElementById("macbookTitle").textContent = `${c.name} MacBook Repair and Diagnostics`;
+      document.getElementById("macbookCopy").innerHTML = `<p>${MACBOOK_PROSE[hMc](c.name)}</p>`;
+
+      document.getElementById("ipadTitle").textContent = `${c.name} iPad Repair Services`;
+      document.getElementById("ipadCopy").innerHTML = `<p>${IPAD_PROSE[hPd](c.name)}</p>`;
+
+      document.getElementById("watchTitle").textContent = `${c.name} Apple Watch Repair`;
+      document.getElementById("watchCopy").innerHTML = `<p>${WATCH_PROSE[hWt](c.name)}</p>`;
+      document.getElementById("clusterSearch").value = "";
+
+      renderBreadcrumb(c);
+      renderWhyAndHow(h);
+      renderRemainingLocations();
+      renderFAQs(c.name, h);
+      updateHeadSchema(c);
+      updateAudit(c.name);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function jumpZone(zoneId) {
+      showPillar();
+      setTimeout(() => {
+        const el = document.getElementById(`pz-${zoneId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 120);
+    }
+
+    renderDeviceGrids();
+    renderPillarZones();
+    showPillar();
+  </script>
+</body>
+</html>
